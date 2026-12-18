@@ -1,0 +1,7 @@
+/spotui
+/spotui.exe
+/dist/
+/bin/
+*.test
+*.out
+.DS_Store
