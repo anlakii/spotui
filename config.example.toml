@@ -1,0 +1,93 @@
+# spotui configuration
+#
+# Location (see `spotui config path`):
+#   Linux    ~/.config/spotui/config.toml        ($XDG_CONFIG_HOME/spotui/config.toml)
+#   macOS    ~/Library/Application Support/spotui/config.toml
+#   Windows  %AppData%\spotui\config.toml
+#
+# Every key is optional; the values below are the defaults. Unknown keys
+# are reported as errors, so typos do not go unnoticed.
+# `spotui setup` writes this file for you; `spotui doctor` checks it.
+
+[soloist]
+# Path to the Soloist executable. Empty = auto-detect: PATH, next to the
+# spotui executable, ~/.local/bin, /usr/local/bin, /opt/homebrew/bin,
+# %LOCALAPPDATA%\soloist, spotui's data dir/bin. "~/" and directories work.
+binary = ""
+
+# Soloist API key (https://developer.spotify.com/dashboard/soloist).
+# Prefer the environment variable below: a key stored here is plain text
+# (the file is written with 0600 permissions).
+api_key = ""
+
+# Environment variable that holds the API key when api_key is empty.
+api_key_env = "SOLOIST_API_KEY"
+
+# Name shown in Spotify Connect device lists. Default: "spotui (<hostname>)".
+device_name = "spotui (myhost)"
+
+# Soloist's data dir (credentials, ws.addr/ws.port, soloist.pid).
+# Empty = Soloist's default:
+#   Linux ~/.local/share/soloist · macOS ~/Library/Application Support/soloist
+#   Windows %LOCALAPPDATA%\soloist\data
+data_dir = ""
+
+# Audio cache dir. Empty = Soloist's default.
+cache_dir = ""
+
+# Audio cache size in MB: 0 = Soloist's default, otherwise at least 100.
+cache_size_mb = 0
+
+# Volume (0-100) Soloist starts with. -1 = leave it to Soloist.
+# Note that 0 starts muted.
+initial_volume = -1
+
+# PipeWire output device (Linux only). Empty = default device.
+pipewire_device = ""
+
+# Use an already running Soloist instead of launching one:
+#   ""           launch and manage Soloist (default)
+#   "auto"       find a running Soloist through data_dir (ws.addr/ws.port)
+#   "host:port"  connect to a Soloist WebSocket API directly, e.g. one
+#                started with `soloist --ws 0.0.0.0:7700` on another machine
+# Same as the --attach flag. No API key or local binary is needed here.
+attach = ""
+
+# Leave the managed Soloist running after spotui quits (music keeps
+# playing; reconnect later with --attach auto, or use `spotui ctl`).
+keep_running = false
+
+[spotify]
+# Client ID of your Spotify app (https://developer.spotify.com/dashboard).
+# Needed for your library, search and context playback. Create an app,
+# enable "Web API", and add the redirect URI http://127.0.0.1:<redirect_port>/callback.
+client_id = ""
+
+# Local port for the login callback (http://127.0.0.1:8898/callback).
+redirect_port = 8898
+
+[ui]
+# Colour theme. Press T in the app to cycle; the choice is saved here.
+# spotify, catppuccin-mocha, catppuccin-latte, tokyo-night, gruvbox, nord,
+# rose-pine, dracula, everforest, kanagawa, solarized-dark, mono
+theme = "spotify"
+
+# Glyph set: "unicode" (works everywhere), "nerd" (needs a Nerd Font) or
+# "ascii" (legacy consoles).
+icons = "unicode"
+
+# Show album art (rendered with half-block characters). Same as --no-cover.
+cover_art = true
+
+# Mouse support: click rows, scroll lists, click the progress bar.
+mouse = true
+
+# Seek step for , and . (seconds, 1-600).
+seek_step_seconds = 5
+
+# Volume step for - and + (1-100).
+volume_step = 5
+
+# Page shown at startup: "home", "liked", "playlists", "albums", "artists",
+# "recent", "top", "search", "queue", "device", "nowplaying".
+start_page = "home"
