@@ -90,6 +90,30 @@ make build        # ./spotui
 make demo         # try it without an account
 ```
 
+**Docker** (Linux images for amd64, arm64 and arm/v7 on GHCR)
+
+```sh
+docker run --rm -it ghcr.io/anlakii/spotui --demo
+```
+
+Soloist may not be redistributed, so the image does not include it. Mount
+your own Linux Soloist build and the host's sound server:
+
+```sh
+docker run --rm -it --network host \
+  -e SOLOIST_API_KEY \
+  -v "$PWD/soloist:/opt/soloist/soloist:ro" \
+  -v spotui-config:/config -v spotui-data:/data \
+  -v "$XDG_RUNTIME_DIR/pulse/native:/run/pulse/native" \
+  -e PULSE_SERVER=unix:/run/pulse/native \
+  ghcr.io/anlakii/spotui
+```
+
+`--network host` lets the Spotify app discover the device for pairing and
+lets `spotui login` receive its callback on `127.0.0.1:8898`. Run
+`docker run --rm -it --network host -v spotui-config:/config ghcr.io/anlakii/spotui setup`
+(and `… login`) once first. Build locally with `docker build -t spotui .`.
+
 ## Setup
 
 1. **Get Soloist.** Follow Spotify's

@@ -523,3 +523,7 @@ func (p *searchPage) Blur() {
 	p.input.Blur()
 	p.layout()
 }
+
+// IsSearch marks the search page so the app shell forwards the Search key
+// to it (to refocus the input) instead of re-navigating.
+func (p *searchPage) IsSearch() bool { return true }

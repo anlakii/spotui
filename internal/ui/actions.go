@@ -113,8 +113,19 @@ func (m *model) globalKey(k tea.KeyMsg) (tea.Cmd, bool) {
 			m.setFocus(focusMain)
 			return nil, true
 		}
-		return m.back(), true
+		// Pages get Back first: they may clear an applied filter or leave
+		// a header/section, and emit msg.BackMsg when there is nothing
+		// left to undo. The shell's own pages don't, so pop directly.
+		switch m.activePage().(type) {
+		case *devicePage, *fallbackPage, nil:
+			return m.back(), true
+		}
+		return m.updateEntry(m.active(), k), true
 	case keyMatches(k, km.Search):
+		if _, onSearch := m.activePage().(interface{ IsSearch() bool }); onSearch && m.focus == focusMain {
+			// already on Search: let the page refocus its input
+			return m.updateEntry(m.active(), k), true
+		}
 		m.setFocus(focusMain)
 		return m.navigate(msg.Route{Page: msg.PageSearch}), true
 	case keyMatches(k, km.QueueView):

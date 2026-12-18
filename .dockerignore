@@ -1,0 +1,9 @@
+.git
+.github
+dist
+bin
+spotui
+spotui.exe
+*.test
+*.out
+.DS_Store
