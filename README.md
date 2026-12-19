@@ -12,26 +12,11 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
 
 </div>
 
-```
-╭─ ♪ spotui ──────────────╮╭─ Late Night Drive ───────────────────────────────────────────────╮
-│ ⌂  Home                 ││  #  Title                     Artist                Album    3:12 │
-│ ⌕  Search               ││  1  Neon Highways             Neon Tamarind         Orbits   4:05 │
-│ ♥  Liked Songs          ││▶ 2  Chasing Satellites        Velvet Cartographers  Tides    3:47 │
-│ ≡  Playlists            ││  3  After the Overpass        Okapi Drift           Rooms    5:21 │
-│ ◉  Albums               ││  4  Quiet Engine              Lumen Ferrous         Signals  6:02 │
-│ ☺  Artists              ││  5  Salt Lanterns             Mira Solenne          Weather  2:58 │
-│ ◷  Recently played      ││  6  Painting the Station      Glasshouse Meridian   Atlas    4:44 │
-│ ★  Top                  ││  …                                                                │
-│ ≣  Queue                ││                                                                   │
-╰─────────────────────────╯╰───────────────────────────────────────────────────────────────────╯
-╭──────────────────────────────────────────────────────────────────────────────────────────────╮
-│ ▓▓▓▓  Chasing Satellites                                         ⤮ on  ↻ context  🔊 64%     │
-│ ▓▓▓▓  Velvet Cartographers · Tides & Echoes                                                  │
-│ ▓▓▓▓  ⏮  ⏸  ⏭   1:42 ━━━━━━━━━━━━━━━━━━━●────────────────────────────── 3:47   ♥             │
-╰──────────────────────────────────────────────────────────────────────────────────────────────╯
-```
+<p align="center">
+  <img src="docs/screenshot.png" alt="spotui showing Liked Songs, the sidebar and the now-playing bar" width="900">
+</p>
 
-> Screenshots: _coming soon_ — try it yourself in ten seconds with `spotui --demo`.
+<p align="center"><sub>Shown in demo mode. Try it yourself in ten seconds with <code>spotui --demo</code>.</sub></p>
 
 ## Features
 
