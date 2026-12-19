@@ -21,11 +21,17 @@ type KeyMap struct {
 	AddToPlaylist key.Binding
 	// RemoveFromPlaylist removes the selected track from the open playlist.
 	RemoveFromPlaylist key.Binding
-	GoAlbum            key.Binding
-	GoArtist           key.Binding
-	PlayContext        key.Binding // play whole album/playlist/artist
-	Refresh            key.Binding
-	CopyLink           key.Binding
+	// Radio opens a radio of songs like the selected one.
+	Radio key.Binding
+	// Owner opens the profile of the open playlist's owner.
+	Owner key.Binding
+	// Profile opens your profile.
+	Profile     key.Binding
+	GoAlbum     key.Binding
+	GoArtist    key.Binding
+	PlayContext key.Binding // play whole album/playlist/artist
+	Refresh     key.Binding
+	CopyLink    key.Binding
 
 	// focus / pages (app shell)
 	FocusNext, FocusPrev key.Binding
@@ -75,6 +81,8 @@ func Default() KeyMap {
 		Like:               b("L", "like / unlike", "L"),
 		AddToPlaylist:      b("P", "add to playlist", "P"),
 		RemoveFromPlaylist: b("d/del", "remove from playlist", "d", "delete"),
+		Radio:              b("w", "song radio", "w"),
+		Owner:              b("u", "owner's profile", "u"),
 		GoAlbum:            b("o", "go to album", "o"),
 		GoArtist:           b("i", "go to artist", "i"),
 		PlayContext:        b("x", "play all", "x"),
@@ -86,6 +94,7 @@ func Default() KeyMap {
 		Search:     b("/", "search", "/"),
 		QueueView:  b("Q", "queue", "Q"),
 		NowPlaying: b("N", "now playing", "N"),
+		Profile:    b("@", "your profile", "@"),
 		DeviceView: b("D", "device", "D"),
 		Help:       b("?", "help", "?"),
 		Palette:    b("ctrl+p/:", "command palette", "ctrl+p", ":"),
@@ -115,7 +124,7 @@ func Default() KeyMap {
 // ViewHelp returns bindings views handle, for the help overlay.
 func (k KeyMap) ViewHelp() []key.Binding {
 	return []key.Binding{k.Up, k.Down, k.Top, k.Bottom, k.PageUp, k.PageDown, k.Enter, k.Back,
-		k.Filter, k.PrevTab, k.NextTab, k.Queue, k.Like, k.AddToPlaylist, k.RemoveFromPlaylist, k.GoAlbum, k.GoArtist,
+		k.Filter, k.PrevTab, k.NextTab, k.Queue, k.Like, k.AddToPlaylist, k.RemoveFromPlaylist, k.Radio, k.GoAlbum, k.GoArtist,
 		k.PlayContext, k.Refresh, k.CopyLink}
 }
 
@@ -127,6 +136,6 @@ func (k KeyMap) PlaybackHelp() []key.Binding {
 
 // AppHelp returns app-level bindings.
 func (k KeyMap) AppHelp() []key.Binding {
-	return []key.Binding{k.FocusNext, k.Search, k.QueueView, k.NowPlaying, k.DeviceView,
+	return []key.Binding{k.FocusNext, k.Search, k.QueueView, k.NowPlaying, k.Profile, k.DeviceView,
 		k.Palette, k.Theme, k.Help, k.Quit}
 }

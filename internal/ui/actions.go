@@ -134,6 +134,8 @@ func (m *model) globalKey(k tea.KeyMsg) (tea.Cmd, bool) {
 	case keyMatches(k, km.NowPlaying):
 		m.setFocus(focusMain)
 		return m.navigate(msg.Route{Page: msg.PageNowPlaying}), true
+	case keyMatches(k, km.Profile):
+		return m.goProfile(), true
 	case keyMatches(k, km.DeviceView):
 		m.setFocus(focusMain)
 		return m.navigate(msg.Route{Page: msg.PageDevice}), true

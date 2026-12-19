@@ -513,3 +513,82 @@ func TestPlaylistRemoveTrack(t *testing.T) {
 		t.Fatal("d on the header should not remove")
 	}
 }
+
+func TestRadioPage(t *testing.T) {
+	lib := newFakeLib()
+	seed := mkTrack(3, "seed")
+	p := ForRoute(newCommon(lib, false), msg.Route{Page: msg.PageRadio, ID: seed.ID, Name: seed.Name, Seed: &seed})
+	p.SetSize(100, 30)
+	drive(t, p, p.Init())
+	rp := p.(*listPage)
+	got := rp.tracks.Tracks()
+	if len(got) != 13 || got[0].ID != seed.ID {
+		t.Fatalf("radio tracks = %d, first %q", len(got), got[0].ID)
+	}
+	if !strings.Contains(p.View(), seed.Name+" Radio") {
+		t.Fatalf("title missing:\n%s", p.View())
+	}
+	// plays the radio list in order, not a context
+	send(t, p, keyMsg("down"))
+	pm, ok := findMsg[msg.PlayTrackMsg](send(t, p, keyMsg("enter")))
+	if !ok || pm.ContextURI != "" || len(pm.TrackURIs) != 13 {
+		t.Fatalf("play message %+v", pm)
+	}
+}
+
+func TestTrackActionRadio(t *testing.T) {
+	lib := newFakeLib()
+	p := NewLiked(newCommon(lib, false))
+	p.SetSize(100, 30)
+	drive(t, p, p.Init())
+	nav, ok := findMsg[msg.NavigateMsg](send(t, p, keyMsg("w")))
+	if !ok || nav.Route.Page != msg.PageRadio || nav.Route.Seed == nil {
+		t.Fatalf("w should open radio: %+v", nav)
+	}
+}
+
+func TestProfilePage(t *testing.T) {
+	lib := newFakeLib()
+	c := newCommon(lib, false)
+
+	// you: your own public or collaborative playlists
+	p := ForRoute(c, msg.Route{Page: msg.PageProfile})
+	p.SetSize(100, 30)
+	drive(t, p, p.Init())
+	pp := p.(*profilePage)
+	if pp.Title() != "Laki (you)" || !pp.self {
+		t.Fatalf("title %q self %v", pp.Title(), pp.self)
+	}
+	want := 0
+	for i := 0; i < 25; i++ {
+		if i%2 == 0 || i%5 == 0 {
+			want++
+		}
+	}
+	if pp.coll.Total() != want {
+		t.Fatalf("own playlists = %d, want %d", pp.coll.Total(), want)
+	}
+
+	// someone else, with the user endpoints unavailable: falls back
+	p2 := ForRoute(c, msg.Route{Page: msg.PageProfile, ID: "other", Name: "Other Person"})
+	p2.SetSize(100, 30)
+	drive(t, p2, p2.Init())
+	op := p2.(*profilePage)
+	if !op.limited || op.Title() != "Other Person" {
+		t.Fatalf("limited %v title %q", op.limited, op.Title())
+	}
+	if !strings.Contains(p2.View(), "playlists in your library") {
+		t.Fatalf("fallback note missing:\n%s", p2.View())
+	}
+}
+
+func TestPlaylistOwnerKey(t *testing.T) {
+	lib := newFakeLib()
+	p := NewPlaylist(newCommon(lib, false), "pl1", "Road Trip")
+	p.SetSize(100, 30)
+	drive(t, p, p.Init())
+	nav, ok := findMsg[msg.NavigateMsg](send(t, p, keyMsg("u")))
+	if !ok || nav.Route.Page != msg.PageProfile || nav.Route.ID != "u" {
+		t.Fatalf("u should open the owner's profile: %+v", nav)
+	}
+}

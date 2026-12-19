@@ -14,9 +14,10 @@ import (
 )
 
 type playlistLoadedMsg struct {
-	pid int
-	pl  spotify.Playlist
-	err error
+	pid  int
+	pl   spotify.Playlist
+	meID string // "" when unknown
+	err  error
 }
 
 // playlistPage shows a playlist. Header actions: enter/x play, L follow /
@@ -26,6 +27,13 @@ type playlistPage struct {
 	plID      string
 	pl        *spotify.Playlist
 	following *bool
+	meID      string // current user, to know if the playlist is editable
+}
+
+// editable reports whether you may change the playlist (unknown counts
+// as yes; Spotify has the final word).
+func (p *playlistPage) editable() bool {
+	return p.pl != nil && (p.pl.Collaborative || p.meID == "" || p.pl.Owner.ID == "" || p.pl.Owner.ID == p.meID)
 }
 
 func newPlaylist(c *common.Common, id, name string) *playlistPage {
@@ -50,13 +58,22 @@ func (p *playlistPage) fetch() tea.Cmd {
 	lib, id, pid := p.lib(), p.plID, p.base.id
 	return tea.Batch(call(func(ctx context.Context) tea.Msg {
 		pl, err := lib.Playlist(ctx, id)
-		return playlistLoadedMsg{pid: pid, pl: pl, err: err}
+		r := playlistLoadedMsg{pid: pid, pl: pl, err: err}
+		if err == nil {
+			if me, merr := lib.Me(ctx); merr == nil {
+				r.meID = me.ID
+			}
+		}
+		return r
 	}), p.list.Load())
 }
 
 func (p *playlistPage) Update(m tea.Msg) (common.Page, tea.Cmd) {
 	switch v := m.(type) {
 	case tea.KeyMsg:
+		if p.pl != nil && !p.list.Capturing() && p.pl.Owner.ID != "" && key.Matches(v, vkit.Km(p.c).Owner) {
+			return p, msg.Cmd(msg.NavigateMsg{Route: ProfileRoute(p.pl.Owner)})
+		}
 		if p.pl != nil && !p.headFocus && !p.list.Capturing() && key.Matches(v, vkit.Km(p.c).RemoveFromPlaylist) {
 			if t, ok := p.list.Selected(); ok {
 				return p, msg.Cmd(msg.RemoveFromPlaylistMsg{Playlist: *p.pl, Tracks: []spotify.Track{t}})
@@ -90,6 +107,7 @@ func (p *playlistPage) Update(m tea.Msg) (common.Page, tea.Cmd) {
 			return p, errCmd(p.op, v.err)
 		}
 		p.err = nil
+		p.meID = v.meID
 		pl := v.pl
 		if pl.URI == "" {
 			pl.URI = "spotify:playlist:" + p.plID
@@ -148,7 +166,12 @@ func (p *playlistPage) refreshHeader() {
 	}
 	p.hd.actions = []vkit.HelpItem{
 		vkit.H(km.PlayContext, "play"), vkit.H(km.Like, follow), vkit.H(km.CopyLink, "copy link"),
-		vkit.H(km.RemoveFromPlaylist, "remove song"),
+	}
+	if p.editable() {
+		p.hd.actions = append(p.hd.actions, vkit.H(km.RemoveFromPlaylist, "remove song"))
+	}
+	if pl.Owner.ID != "" && pl.Owner.ID != p.meID {
+		p.hd.actions = append(p.hd.actions, vkit.H(km.Owner, pl.Owner.Name()))
 	}
 	p.layout()
 }

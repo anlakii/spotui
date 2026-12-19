@@ -332,6 +332,7 @@ func (m *model) paletteItems() []paletteItem {
 		items = append(items, paletteItem{title: "Go to " + pageName(route), kind: "page", hint: hintKey,
 			run: func(m *model) tea.Cmd { m.setFocus(focusMain); return m.navigate(route) }})
 	}
+	items = append(items, m.songPaletteItems()...)
 	act := func(title string, b key.Binding, run func(m *model) tea.Cmd) {
 		items = append(items, paletteItem{title: title, kind: "action", hint: bk(b), run: run})
 	}

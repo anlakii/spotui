@@ -59,6 +59,10 @@ func (m *model) routeIcon(k msg.PageKind) string {
 		return ic.Playlist
 	case msg.PageDevice:
 		return ic.Device
+	case msg.PageRadio:
+		return ic.Radio
+	case msg.PageProfile:
+		return ic.User
 	}
 	return ic.Dot
 }

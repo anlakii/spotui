@@ -33,6 +33,8 @@ const (
 	PageAlbum    // ID = album id
 	PageArtist   // ID = artist id
 	PagePlaylist // ID = playlist id
+	PageRadio    // ID = seed track id, Seed = the track
+	PageProfile  // ID = user id ("" = you)
 )
 
 // Route is a page plus its parameters.
@@ -40,6 +42,8 @@ type Route struct {
 	Page PageKind
 	ID   string
 	Name string // display name hint while loading
+	// Seed is the track a PageRadio route starts from.
+	Seed *spotify.Track
 }
 
 // NavigateMsg pushes Route onto the navigation stack (or switches to it

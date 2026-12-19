@@ -189,6 +189,16 @@ func (f *fakeLibrary) UnfollowPlaylist(_ context.Context, id string) error {
 	f.rec("UnfollowPlaylist(%s)", id)
 	return nil
 }
+func (f *fakeLibrary) Radio(_ context.Context, seed spotify.Track, _ int) ([]spotify.Track, error) {
+	f.rec("Radio(%s)", seed.ID)
+	return []spotify.Track{seed}, nil
+}
+func (f *fakeLibrary) User(_ context.Context, id string) (spotify.User, error) {
+	return spotify.User{ID: id, DisplayName: id}, nil
+}
+func (f *fakeLibrary) UserPlaylists(context.Context, string, int, int) (spotify.Page[spotify.Playlist], error) {
+	return spotify.Page[spotify.Playlist]{}, nil
+}
 func (f *fakeLibrary) RemoveFromPlaylist(_ context.Context, id, snap string, uris ...string) (string, error) {
 	f.rec("RemoveFromPlaylist(%s,%s,%s)", id, snap, strings.Join(uris, ","))
 	return "snap-2", nil

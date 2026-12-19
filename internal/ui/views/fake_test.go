@@ -229,6 +229,19 @@ func (f *fakeLib) FollowArtist(context.Context, string) error     { return nil }
 func (f *fakeLib) UnfollowArtist(context.Context, string) error   { return nil }
 func (f *fakeLib) FollowPlaylist(context.Context, string) error   { return nil }
 func (f *fakeLib) UnfollowPlaylist(context.Context, string) error { return nil }
+func (f *fakeLib) Radio(_ context.Context, seed spotify.Track, limit int) ([]spotify.Track, error) {
+	out := []spotify.Track{seed}
+	for i := 0; i < 12 && len(out) < limit; i++ {
+		out = append(out, mkTrack(i, "radio"))
+	}
+	return out, nil
+}
+func (f *fakeLib) User(_ context.Context, id string) (spotify.User, error) {
+	return spotify.User{}, &spotify.APIError{Status: 404, Message: "gone"}
+}
+func (f *fakeLib) UserPlaylists(context.Context, string, int, int) (spotify.Page[spotify.Playlist], error) {
+	return spotify.Page[spotify.Playlist]{}, &spotify.APIError{Status: 403, Message: "Personal tier"}
+}
 func (f *fakeLib) RemoveFromPlaylist(context.Context, string, string, ...string) (string, error) {
 	return "snap-2", nil
 }

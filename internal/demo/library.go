@@ -691,3 +691,98 @@ func (s *store) addRecent(id string, at time.Time) {
 		s.recent = s.recent[:50]
 	}
 }
+
+// --- discovery ---
+
+// Radio mixes the seed artists' songs with songs of artists that share a
+// genre with the lead artist.
+func (l *Library) Radio(ctx context.Context, seed spotify.Track, limit int) ([]spotify.Track, error) {
+	if err := l.wait(ctx); err != nil {
+		return nil, err
+	}
+	if limit <= 0 || limit > 50 {
+		limit = 50
+	}
+	l.s.mu.RLock()
+	defer l.s.mu.RUnlock()
+	var sources [][]string
+	genres := map[string]bool{}
+	seedArtists := map[string]bool{}
+	for _, a := range seed.Artists {
+		seedArtists[a.ID] = true
+		if full, ok := l.s.artist(a.ID); ok {
+			sources = append(sources, l.s.artistTrackIDs(a.ID))
+			for _, g := range full.Genres {
+				genres[g] = true
+			}
+		}
+	}
+	for _, a := range l.s.artists {
+		if seedArtists[a.ID] {
+			continue
+		}
+		for _, g := range a.Genres {
+			if genres[g] {
+				ids := l.s.artistTrackIDs(a.ID)
+				sources = append(sources, ids[:min(len(ids), 6)])
+				break
+			}
+		}
+	}
+	seen := map[string]bool{}
+	var out []spotify.Track
+	if t, ok := l.s.tracks[seed.ID]; ok {
+		out, seen[seed.ID] = append(out, t), true
+	}
+	for i := 0; len(out) < limit; i++ {
+		more := false
+		for _, s := range sources {
+			if i < len(s) && len(out) < limit {
+				more = true
+				if !seen[s[i]] {
+					seen[s[i]] = true
+					out = append(out, l.s.tracks[s[i]])
+				}
+			}
+		}
+		if !more {
+			break
+		}
+	}
+	return out, nil
+}
+
+func (l *Library) User(ctx context.Context, id string) (spotify.User, error) {
+	if err := l.wait(ctx); err != nil {
+		return spotify.User{}, err
+	}
+	l.s.mu.RLock()
+	defer l.s.mu.RUnlock()
+	if id == l.s.user.ID {
+		return l.s.user, nil
+	}
+	for _, pl := range l.s.playlists {
+		if pl.Owner.ID == id {
+			u := pl.Owner
+			u.Followers.Total = 4200
+			return u, nil
+		}
+	}
+	return spotify.User{}, notFound("user", id)
+}
+
+func (l *Library) UserPlaylists(ctx context.Context, id string, offset, limit int) (spotify.Page[spotify.Playlist], error) {
+	if err := l.wait(ctx); err != nil {
+		return spotify.Page[spotify.Playlist]{}, err
+	}
+	l.s.mu.RLock()
+	defer l.s.mu.RUnlock()
+	var all []spotify.Playlist
+	for _, pid := range l.s.sortedPlaylistIDs() {
+		pl := l.s.playlists[pid]
+		if pl.Owner.ID == id && pl.Public {
+			all = append(all, pl.Playlist)
+		}
+	}
+	return paginate(all, offset, limit), nil
+}

@@ -518,3 +518,64 @@ func TestRemoveFromPlaylist(t *testing.T) {
 		t.Fatal("should not offer to edit someone else's playlist")
 	}
 }
+
+// songPage is a page with a selected song on a playlist.
+type songPage struct {
+	testPage
+	t  spotify.Track
+	pl spotify.Playlist
+}
+
+func (p *songPage) SelectedTrack() (spotify.Track, bool)   { return p.t, true }
+func (p *songPage) OpenPlaylist() (spotify.Playlist, bool) { return p.pl, true }
+func (p *songPage) Update(tea.Msg) (common.Page, tea.Cmd)  { return p, nil }
+
+func TestPaletteSongCommands(t *testing.T) {
+	lib := testLibrary()
+	m, _ := newTestModel(t, 100, 30, lib)
+	sp := &songPage{
+		t:  spotify.Track{ID: "t9", URI: "spotify:track:t9", Name: "Tune", Artists: []spotify.Artist{{ID: "a1", Name: "Band"}}},
+		pl: spotify.Playlist{ID: "p1", Name: "Mine", Owner: spotify.User{ID: "me", DisplayName: "Tester"}},
+	}
+	m.stack = append(m.stack, &navEntry{id: 600, route: msg.Route{Page: msg.PagePlaylist, ID: "p1"}, page: sp})
+
+	titles := map[string]bool{}
+	for _, it := range m.paletteItems() {
+		titles[it.title] = true
+	}
+	for _, want := range []string{
+		"Add “Tune” to playlist…", "Remove “Tune” from this playlist", "Add “Tune” to queue",
+		"Start radio from “Tune”", "Go to artist of “Tune”", "Go to Tester's profile", "Go to your profile",
+	} {
+		if !titles[want] {
+			t.Errorf("palette lacks %q", want)
+		}
+	}
+
+	send(t, m, keyRunes(":"))
+	typeText(t, m, "Remove “Tune”")
+	send(t, m, keyEnter)
+	if _, ok := m.overlay.(*confirmOverlay); !ok {
+		t.Fatalf("remove command should ask first, overlay %T", m.overlay)
+	}
+	send(t, m, keyEsc)
+
+	send(t, m, keyRunes(":"))
+	typeText(t, m, "Start radio from “Tune”")
+	send(t, m, keyEnter)
+	if r := m.active().route; r.Page != msg.PageRadio || r.ID != "t9" || r.Seed == nil {
+		t.Fatalf("radio route = %+v", r)
+	}
+	if !waitFor(func() bool { return lib.has("Radio(t9)") }) {
+		t.Fatalf("radio not loaded: %v", lib.calls)
+	}
+}
+
+func TestProfileKey(t *testing.T) {
+	m, _ := newTestModel(t, 100, 30, testLibrary())
+	send(t, m, keyRunes("@"))
+	if r := m.active().route; r.Page != msg.PageProfile {
+		t.Fatalf("@ should open your profile, got %+v", r)
+	}
+	assertSize(t, m.View(), 100, 30, "profile")
+}

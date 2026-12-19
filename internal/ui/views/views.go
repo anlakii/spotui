@@ -58,6 +58,10 @@ func ForRoute(c *common.Common, r msg.Route) common.Page {
 		return NewArtist(c, r.ID, r.Name)
 	case msg.PagePlaylist:
 		return NewPlaylist(c, r.ID, r.Name)
+	case msg.PageRadio:
+		return newRadio(c, r)
+	case msg.PageProfile:
+		return newProfile(c, r.ID, r.Name)
 	}
 	return nil
 }

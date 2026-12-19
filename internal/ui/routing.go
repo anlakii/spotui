@@ -66,6 +66,10 @@ func pageName(r msg.Route) string {
 		return "Artist"
 	case msg.PagePlaylist:
 		return "Playlist"
+	case msg.PageRadio:
+		return "Radio"
+	case msg.PageProfile:
+		return "Profile"
 	}
 	return "Page"
 }

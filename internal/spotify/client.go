@@ -38,6 +38,7 @@ type Client struct {
 	albumCache *lru[string, Album]
 
 	topTracksGone atomic.Bool // GET /artists/{id}/top-tracks unavailable
+	recsGone      atomic.Bool // GET /recommendations unavailable
 }
 
 // APIError is a Web API error response.

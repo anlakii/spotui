@@ -649,6 +649,12 @@ func TrackAction(c *common.Common, km keys.KeyMap, k tea.KeyMsg, t spotify.Track
 		return msg.Cmd(msg.ToggleLikeMsg{Track: t})
 	case key.Matches(k, km.AddToPlaylist):
 		return msg.Cmd(msg.AddToPlaylistMsg{Tracks: []spotify.Track{t}})
+	case key.Matches(k, km.Radio):
+		if t.ID == "" || t.IsLocal {
+			return nil
+		}
+		seed := t
+		return msg.Cmd(msg.NavigateMsg{Route: msg.Route{Page: msg.PageRadio, ID: t.ID, Name: t.Name + " Radio", Seed: &seed}})
 	case key.Matches(k, km.GoAlbum):
 		if t.Album.ID == "" {
 			return nil

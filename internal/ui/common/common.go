@@ -12,6 +12,7 @@ import (
 
 	"github.com/anlakii/spotui/internal/backend"
 	"github.com/anlakii/spotui/internal/soloist"
+	"github.com/anlakii/spotui/internal/spotify"
 	"github.com/anlakii/spotui/internal/ui/icons"
 	"github.com/anlakii/spotui/internal/ui/keys"
 	"github.com/anlakii/spotui/internal/ui/theme"
@@ -146,4 +147,15 @@ func (c *Common) FetchLiked(ids []string) tea.Cmd {
 		}
 		return LikedLoadedMsg{IDs: unknown}
 	}
+}
+
+// TrackSelector is implemented by pages that show a track list; the
+// command palette uses it to act on the selected song.
+type TrackSelector interface {
+	SelectedTrack() (spotify.Track, bool)
+}
+
+// PlaylistViewer is implemented by the playlist page.
+type PlaylistViewer interface {
+	OpenPlaylist() (spotify.Playlist, bool)
 }

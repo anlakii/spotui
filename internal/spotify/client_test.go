@@ -846,3 +846,78 @@ func TestRemoveFromPlaylistBody(t *testing.T) {
 		t.Errorf("uris out of order")
 	}
 }
+
+func TestRadioFallsBackToMix(t *testing.T) {
+	var mu sync.Mutex
+	var paths []string
+	e := newEnv(t, func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		paths = append(paths, r.URL.Path+"?"+r.URL.Query().Get("q"))
+		mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		p := r.URL.Path
+		switch {
+		case strings.HasSuffix(p, "/recommendations"):
+			w.WriteHeader(404)
+			fmt.Fprint(w, `{"error":{"status":404,"message":"gone"}}`)
+		case strings.HasSuffix(p, "/artists/a1/top-tracks"):
+			fmt.Fprint(w, `{"tracks":[{"id":"s","uri":"spotify:track:s","name":"Seed","artists":[{"id":"a1","name":"Band"}]},{"id":"t1","uri":"spotify:track:t1","name":"One","artists":[{"id":"a1","name":"Band"}]},{"id":"t2","uri":"spotify:track:t2","name":"Two","artists":[{"id":"a1","name":"Band"}]}]}`)
+		case strings.HasSuffix(p, "/artists/a1"):
+			fmt.Fprint(w, `{"id":"a1","name":"Band","genres":["shoegaze"]}`)
+		case strings.HasSuffix(p, "/search"):
+			fmt.Fprint(w, `{"tracks":{"items":[{"id":"g1","uri":"spotify:track:g1","name":"Genre One","artists":[{"id":"x","name":"Other"}]},{"id":"t1","uri":"spotify:track:t1","name":"One","artists":[{"id":"a1","name":"Band"}]}],"total":2}}`)
+		default:
+			w.WriteHeader(404)
+		}
+	})
+	seed := Track{ID: "s", URI: "spotify:track:s", Name: "Seed", Artists: []Artist{{ID: "a1", Name: "Band"}}}
+	got, err := e.c.Radio(context.Background(), seed, 50)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ids []string
+	for _, t := range got {
+		ids = append(ids, t.ID)
+	}
+	if strings.Join(ids, ",") != "s,g1,t1,t2" {
+		t.Fatalf("mix = %v", ids)
+	}
+	if !e.c.recsGone.Load() {
+		t.Error("recommendations should be remembered as gone")
+	}
+	mu.Lock()
+	n := len(paths)
+	mu.Unlock()
+	if _, err := e.c.Radio(context.Background(), seed, 50); err != nil {
+		t.Fatal(err)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	for _, p := range paths[n:] {
+		if strings.Contains(p, "/recommendations") {
+			t.Error("second radio should skip /recommendations")
+		}
+	}
+	for _, p := range paths {
+		if strings.Contains(p, "/search") && !strings.Contains(p, `genre:"shoegaze"`) {
+			t.Errorf("unexpected search %s", p)
+		}
+	}
+}
+
+func TestRadioUsesRecommendations(t *testing.T) {
+	e := newEnv(t, func(w http.ResponseWriter, r *http.Request) {
+		if !strings.HasSuffix(r.URL.Path, "/recommendations") {
+			t.Errorf("unexpected %s", r.URL.Path)
+		}
+		if q := r.URL.Query(); q.Get("seed_tracks") != "s" || q.Get("seed_artists") != "a1" {
+			t.Errorf("query %s", r.URL.RawQuery)
+		}
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprint(w, `{"tracks":[{"id":"r1","uri":"spotify:track:r1","name":"Rec","artists":[{"id":"b","name":"B"}]}]}`)
+	})
+	got, err := e.c.Radio(context.Background(), Track{ID: "s", URI: "spotify:track:s", Name: "Seed", Artists: []Artist{{ID: "a1", Name: "Band"}}}, 10)
+	if err != nil || len(got) != 2 || got[0].ID != "s" || got[1].ID != "r1" {
+		t.Fatalf("got %v, %v", got, err)
+	}
+}

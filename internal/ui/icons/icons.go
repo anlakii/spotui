@@ -13,6 +13,7 @@ type Set struct {
 	Music, Album, Artist, Playlist    string
 	Home, Search, Queue, Recent, Top  string
 	Device, Library, Liked            string
+	Radio, User                       string
 	Explicit, Check, Warning, Error   string
 	Info, Spinner, Dot, Arrow         string
 	Connected, Disconnected           string
@@ -48,6 +49,7 @@ func Unicode() Set {
 		Music: "♪", Album: "◉", Artist: "☺", Playlist: "≡",
 		Home: "⌂", Search: "⌕", Queue: "≣", Recent: "◷", Top: "★",
 		Device: "◈", Library: "▤", Liked: "♥",
+		Radio: "∿", User: "@",
 		Explicit: "E", Check: "✓", Warning: "▲", Error: "✗",
 		Info: "i", Spinner: "◐", Dot: "•", Arrow: "›",
 		Connected: "●", Disconnected: "○",
@@ -88,6 +90,8 @@ func NerdFont() Set {
 		Device:       "\U000F04C3", // nf-md-speaker
 		Library:      "\U000F0331", // nf-md-library
 		Liked:        "\U000F02D1", // nf-md-heart
+		Radio:        "\U000F0439", // nf-md-radio
+		User:         "\U000F0004", // nf-md-account
 		Explicit:     "\U000F0B0C", // nf-md-alpha_e_box
 		Check:        "\U000F012C", // nf-md-check
 		Warning:      "\U000F0026", // nf-md-alert
@@ -120,6 +124,7 @@ func ASCII() Set {
 		Music: "~", Album: "o", Artist: "@", Playlist: "=",
 		Home: "#", Search: "/", Queue: "Q", Recent: "%", Top: "^",
 		Device: "D", Library: "L", Liked: "<3",
+		Radio: "((", User: "@",
 		Explicit: "E", Check: "+", Warning: "!", Error: "x",
 		Info: "i", Spinner: "|", Dot: "*", Arrow: ">",
 		Connected: "*", Disconnected: "o",

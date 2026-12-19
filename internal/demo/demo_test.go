@@ -457,3 +457,40 @@ func TestRemoveFromPlaylist(t *testing.T) {
 		}
 	}
 }
+
+func TestRadioAndProfiles(t *testing.T) {
+	ctx := context.Background()
+	lib := NewLibrary()
+	liked, err := lib.SavedTracks(ctx, 0, 1)
+	if err != nil || len(liked.Items) == 0 {
+		t.Fatal(err)
+	}
+	seed := liked.Items[0]
+	radio, err := lib.Radio(ctx, seed, 30)
+	if err != nil || len(radio) < 10 || radio[0].ID != seed.ID {
+		t.Fatalf("radio: %d tracks, %v", len(radio), err)
+	}
+	seen := map[string]bool{}
+	for _, tr := range radio {
+		if seen[tr.ID] {
+			t.Fatalf("duplicate %s", tr.ID)
+		}
+		seen[tr.ID] = true
+	}
+	me, _ := lib.Me(ctx)
+	if u, err := lib.User(ctx, me.ID); err != nil || u.ID != me.ID {
+		t.Fatalf("user me: %v", err)
+	}
+	if _, err := lib.User(ctx, "nobody"); err == nil {
+		t.Fatal("unknown user should fail")
+	}
+	pls, err := lib.UserPlaylists(ctx, "spotui-curators", 0, 50)
+	if err != nil || len(pls.Items) == 0 {
+		t.Fatalf("curator playlists: %d, %v", len(pls.Items), err)
+	}
+	for _, pl := range pls.Items {
+		if !pl.Public || pl.Owner.ID != "spotui-curators" {
+			t.Fatalf("unexpected playlist %+v", pl.Owner)
+		}
+	}
+}

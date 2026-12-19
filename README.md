@@ -48,7 +48,14 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
 - **Queue view**, like/unlike, add to and remove from playlists, create playlists, copy links.
 - **Album art** right in the terminal, 12 colour themes, Unicode / Nerd Font /
   ASCII icon sets, mouse support.
-- **Command palette** and a full **help overlay** (`?`).
+- **Song radio** (`w`): songs like the selected one. spotui uses Spotify's
+  recommendations where your app can use them, and otherwise mixes the song's
+  artists with others from the same genres.
+- **Profiles**: yours (`@`) and playlist owners' (`u`), with their public
+  playlists.
+- **Command palette** with commands for the selected song, the playing song
+  and the open playlist (add to or remove from a playlist, queue, radio,
+  go to album, artist or owner, copy link), plus a full **help overlay** (`?`).
 - **`spotui ctl`** for scripts and global hotkeys (`spotui ctl toggle`).
 - **`spotui doctor`** explains exactly what is missing.
 - **Offline demo** (`spotui --demo`) with an invented catalog and generated
@@ -235,6 +242,8 @@ Press `?` in the app for the full list.
 | `L` | like / unlike |
 | `P` | add to playlist |
 | `d` / `del` | remove from playlist (your own or collaborative playlists; asks first) |
+| `w` | song radio |
+| `u` | playlist owner's profile (on a playlist) |
 | `o` | go to album |
 | `i` | go to artist |
 | `x` | play all (whole album / playlist / artist) |
@@ -249,6 +258,7 @@ Press `?` in the app for the full list.
 | `/` | search |
 | `Q` | queue |
 | `N` | now playing |
+| `@` | your profile |
 | `D` | device (Soloist status and logs) |
 | `ctrl+p` / `:` | command palette |
 | `T` | next theme (saved to the config) |
@@ -315,6 +325,12 @@ key, data dirs, a running daemon and your Web API login.
   through the Web API (not logged in, or the device isn't visible to the Web
   API yet), so it played the track and queued what follows. Run
   `spotui login`, and pair the device once as above.
+- **Radio sounds like the same few artists** or **profiles of other people
+  show only playlists from your library**: since 2026 Spotify no longer gives
+  new (Personal-tier) apps recommendations, other users' profiles or their
+  playlists. spotui uses those endpoints when your app has them and falls back
+  otherwise. The Web API has never listed who you follow (people), your
+  followers, or friends' listening activity, so spotui can't show those.
 - **Library pages say "not logged in"** — run `spotui login`. If login fails,
   check the redirect URI is exactly `http://127.0.0.1:8898/callback` in your
   app and that your account is listed under *User Management*.

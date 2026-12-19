@@ -36,7 +36,10 @@ const (
 	pathArtist          = "/artists/%s"
 	pathArtistTopTracks = "/artists/%s/top-tracks" // removed for dev-mode/Personal apps in Feb 2026
 	pathArtistAlbums    = "/artists/%s/albums"
-	pathLibrary         = "/me/library" // PUT save, DELETE remove ?uris=
+	pathLibrary         = "/me/library"         // PUT save, DELETE remove ?uris=
+	pathRecommendations = "/recommendations"    // deprecated; not for Personal-tier apps
+	pathUser            = "/users/%s"           // not for Personal-tier apps since Feb 2026
+	pathUserPlaylists   = "/users/%s/playlists" // ditto
 	pathLibraryContains = "/me/library/contains"
 	pathDevices         = "/me/player/devices"
 	pathPlay            = "/me/player/play"
@@ -60,6 +63,7 @@ const (
 	maxAddToPlaylist  = 100
 	// DELETE /playlists/{id}/items takes at most 100 {"uri"} objects.
 	maxRemoveFromPlaylist = 100
+	maxRecommendations    = 50
 
 	// Retry policy.
 	maxRateLimitTries = 3

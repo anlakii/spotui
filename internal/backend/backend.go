@@ -100,6 +100,14 @@ type Library interface {
 	RemoveFromPlaylist(ctx context.Context, playlistID, snapshotID string, uris ...string) (string, error)
 	CreatePlaylist(ctx context.Context, name, description string, public bool) (spotify.Playlist, error)
 
+	// Radio returns songs to play after seed (seed first): recommendations
+	// where the API offers them, else a mix of the seed's artists and genres.
+	Radio(ctx context.Context, seed spotify.Track, limit int) ([]spotify.Track, error)
+	// User and UserPlaylists read another user's public profile; Spotify
+	// answers 403/404 for Personal-tier apps.
+	User(ctx context.Context, id string) (spotify.User, error)
+	UserPlaylists(ctx context.Context, id string, offset, limit int) (spotify.Page[spotify.Playlist], error)
+
 	Image(ctx context.Context, url string) (image.Image, error)
 }
 
