@@ -481,3 +481,40 @@ func TestMergedRunesAreSplit(t *testing.T) {
 		t.Fatalf("want 2 Next calls from merged \"nn\", got %d (%v)", n, p.Calls())
 	}
 }
+
+func TestRemoveFromPlaylist(t *testing.T) {
+	lib := testLibrary()
+	m, _ := newTestModel(t, 100, 30, lib)
+	tr := spotify.Track{ID: "t9", URI: "spotify:track:t9", Name: "Tune"}
+	mine := spotify.Playlist{ID: "p1", Name: "Mine", SnapshotID: "snap-1", Owner: spotify.User{ID: "me"}}
+
+	// cancel
+	send(t, m, msg.RemoveFromPlaylistMsg{Playlist: mine, Tracks: []spotify.Track{tr}})
+	if _, ok := m.overlay.(*confirmOverlay); !ok {
+		t.Fatalf("confirm dialog not open: %T", m.overlay)
+	}
+	if v := m.View(); !strings.Contains(v, "Remove “Tune” from “Mine”?") {
+		t.Fatalf("confirm text missing:\n%s", v)
+	}
+	send(t, m, keyRunes("n"))
+	if m.overlay != nil || lib.has("RemoveFromPlaylist(p1,snap-1,spotify:track:t9)") {
+		t.Fatalf("cancel should close without removing: %v", lib.calls)
+	}
+
+	// confirm
+	send(t, m, msg.RemoveFromPlaylistMsg{Playlist: mine, Tracks: []spotify.Track{tr}})
+	send(t, m, keyRunes("y"))
+	if m.overlay != nil {
+		t.Fatal("dialog should close after confirming")
+	}
+	if !waitFor(func() bool { return lib.has("RemoveFromPlaylist(p1,snap-1,spotify:track:t9)") }) {
+		t.Fatalf("RemoveFromPlaylist not called: %v", lib.calls)
+	}
+
+	// someone else's playlist: refused without asking
+	theirs := spotify.Playlist{ID: "p2", Name: "Theirs", Owner: spotify.User{ID: "other"}}
+	send(t, m, msg.RemoveFromPlaylistMsg{Playlist: theirs, Tracks: []spotify.Track{tr}})
+	if m.overlay != nil {
+		t.Fatal("should not offer to edit someone else's playlist")
+	}
+}

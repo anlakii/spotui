@@ -618,6 +618,36 @@ func (l *Library) AddToPlaylist(ctx context.Context, playlistID string, uris ...
 	return nil
 }
 
+func (l *Library) RemoveFromPlaylist(ctx context.Context, playlistID, snapshotID string, uris ...string) (string, error) {
+	if err := l.wait(ctx); err != nil {
+		return "", err
+	}
+	l.s.mu.Lock()
+	defer l.s.mu.Unlock()
+	pl, ok := l.s.playlists[playlistID]
+	if !ok {
+		return "", notFound("playlist", playlistID)
+	}
+	if pl.Owner.ID != l.s.user.ID && !pl.Collaborative {
+		return "", &spotify.APIError{Status: http.StatusForbidden, Message: "You cannot remove tracks from a playlist you don't own."}
+	}
+	drop := map[string]bool{}
+	for _, u := range uris {
+		drop[spotify.IDFromURI(u)] = true
+	}
+	kept := pl.items[:0]
+	for _, it := range pl.items {
+		if !drop[it.id] {
+			kept = append(kept, it)
+		}
+	}
+	pl.items = kept
+	pl.TrackCount = len(pl.items)
+	l.s.seq++
+	pl.SnapshotID = fmt.Sprintf("snap-%d", l.s.seq+1)
+	return pl.SnapshotID, nil
+}
+
 func (l *Library) CreatePlaylist(ctx context.Context, name, description string, public bool) (spotify.Playlist, error) {
 	if err := l.wait(ctx); err != nil {
 		return spotify.Playlist{}, err

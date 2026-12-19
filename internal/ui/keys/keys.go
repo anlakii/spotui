@@ -19,11 +19,13 @@ type KeyMap struct {
 	Queue         key.Binding // add selected track to queue
 	Like          key.Binding // like/unlike selected track
 	AddToPlaylist key.Binding
-	GoAlbum       key.Binding
-	GoArtist      key.Binding
-	PlayContext   key.Binding // play whole album/playlist/artist
-	Refresh       key.Binding
-	CopyLink      key.Binding
+	// RemoveFromPlaylist removes the selected track from the open playlist.
+	RemoveFromPlaylist key.Binding
+	GoAlbum            key.Binding
+	GoArtist           key.Binding
+	PlayContext        key.Binding // play whole album/playlist/artist
+	Refresh            key.Binding
+	CopyLink           key.Binding
 
 	// focus / pages (app shell)
 	FocusNext, FocusPrev key.Binding
@@ -61,22 +63,23 @@ func Default() KeyMap {
 		Top:      b("g/home", "top", "g", "home"),
 		Bottom:   b("G/end", "bottom", "G", "end"),
 		Left:     b("←/h", "left", "left", "h"),
-		Right:    b("→", "right", "right"),
+		Right:    b("→/l", "right", "right", "l"),
 		Enter:    b("enter", "play / open", "enter"),
 		Back:     b("esc/⌫", "back", "esc", "backspace"),
 		Filter:   b("f", "filter list", "f"),
 		NextTab:  b("]", "next tab", "]"),
 		PrevTab:  b("[", "prev tab", "["),
 
-		PlaySelected:  b("enter", "play", "enter"),
-		Queue:         b("a", "add to queue", "a"),
-		Like:          b("L", "like / unlike", "L"),
-		AddToPlaylist: b("P", "add to playlist", "P"),
-		GoAlbum:       b("o", "go to album", "o"),
-		GoArtist:      b("i", "go to artist", "i"),
-		PlayContext:   b("x", "play all", "x"),
-		Refresh:       b("R", "refresh", "R"),
-		CopyLink:      b("y", "copy link", "y"),
+		PlaySelected:       b("enter", "play", "enter"),
+		Queue:              b("a", "add to queue", "a"),
+		Like:               b("L", "like / unlike", "L"),
+		AddToPlaylist:      b("P", "add to playlist", "P"),
+		RemoveFromPlaylist: b("d/del", "remove from playlist", "d", "delete"),
+		GoAlbum:            b("o", "go to album", "o"),
+		GoArtist:           b("i", "go to artist", "i"),
+		PlayContext:        b("x", "play all", "x"),
+		Refresh:            b("R", "refresh", "R"),
+		CopyLink:           b("y", "copy link", "y"),
 
 		FocusNext:  b("tab", "next pane", "tab"),
 		FocusPrev:  b("shift+tab", "prev pane", "shift+tab"),
@@ -112,7 +115,7 @@ func Default() KeyMap {
 // ViewHelp returns bindings views handle, for the help overlay.
 func (k KeyMap) ViewHelp() []key.Binding {
 	return []key.Binding{k.Up, k.Down, k.Top, k.Bottom, k.PageUp, k.PageDown, k.Enter, k.Back,
-		k.Filter, k.PrevTab, k.NextTab, k.Queue, k.Like, k.AddToPlaylist, k.GoAlbum, k.GoArtist,
+		k.Filter, k.PrevTab, k.NextTab, k.Queue, k.Like, k.AddToPlaylist, k.RemoveFromPlaylist, k.GoAlbum, k.GoArtist,
 		k.PlayContext, k.Refresh, k.CopyLink}
 }
 

@@ -58,6 +58,8 @@ const (
 	maxArtistAlbums   = 10 // documented max (default 5) since 2026
 	maxLibraryURIs    = 40 // /me/library and /me/library/contains
 	maxAddToPlaylist  = 100
+	// DELETE /playlists/{id}/items takes at most 100 {"uri"} objects.
+	maxRemoveFromPlaylist = 100
 
 	// Retry policy.
 	maxRateLimitTries = 3

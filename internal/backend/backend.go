@@ -95,6 +95,9 @@ type Library interface {
 	FollowPlaylist(ctx context.Context, id string) error
 	UnfollowPlaylist(ctx context.Context, id string) error
 	AddToPlaylist(ctx context.Context, playlistID string, uris ...string) error
+	// RemoveFromPlaylist removes every occurrence of uris and returns the
+	// playlist's new snapshot ID.
+	RemoveFromPlaylist(ctx context.Context, playlistID, snapshotID string, uris ...string) (string, error)
 	CreatePlaylist(ctx context.Context, name, description string, public bool) (spotify.Playlist, error)
 
 	Image(ctx context.Context, url string) (image.Image, error)

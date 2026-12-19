@@ -55,6 +55,31 @@ func (p *playlistPage) fetch() tea.Cmd {
 }
 
 func (p *playlistPage) Update(m tea.Msg) (common.Page, tea.Cmd) {
+	switch v := m.(type) {
+	case tea.KeyMsg:
+		if p.pl != nil && !p.headFocus && !p.list.Capturing() && key.Matches(v, vkit.Km(p.c).RemoveFromPlaylist) {
+			if t, ok := p.list.Selected(); ok {
+				return p, msg.Cmd(msg.RemoveFromPlaylistMsg{Playlist: *p.pl, Tracks: []spotify.Track{t}})
+			}
+			return p, nil
+		}
+	case msg.PlaylistTracksRemovedMsg:
+		if v.PlaylistID != p.plID {
+			return p, nil
+		}
+		before := p.list.Total()
+		p.list.RemoveIDs(v.IDs)
+		if p.pl != nil {
+			if v.SnapshotID != "" {
+				p.pl.SnapshotID = v.SnapshotID
+			}
+			if n := before - p.list.Total(); n > 0 && p.pl.TrackCount >= n {
+				p.pl.TrackCount -= n
+			}
+		}
+		p.refreshHeader()
+		return p, nil
+	}
 	if v, ok := m.(playlistLoadedMsg); ok {
 		if v.pid != p.base.id {
 			return p, nil
@@ -123,6 +148,7 @@ func (p *playlistPage) refreshHeader() {
 	}
 	p.hd.actions = []vkit.HelpItem{
 		vkit.H(km.PlayContext, "play"), vkit.H(km.Like, follow), vkit.H(km.CopyLink, "copy link"),
+		vkit.H(km.RemoveFromPlaylist, "remove song"),
 	}
 	p.layout()
 }

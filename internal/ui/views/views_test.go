@@ -466,3 +466,50 @@ func TestTracklistNarrowColumns(t *testing.T) {
 		t.Error("narrow list should drop album column")
 	}
 }
+
+func TestPlaylistRemoveTrack(t *testing.T) {
+	lib := newFakeLib()
+	p := NewPlaylist(newCommon(lib, false), "pl1", "Road Trip")
+	p.SetSize(100, 30)
+	drive(t, p, p.Init())
+	pp := p.(*playlistPage)
+	send(t, p, keyMsg("down"))
+	sel, ok := pp.list.Selected()
+	if !ok {
+		t.Fatal("no selection")
+	}
+	before := pp.list.Total()
+
+	rm, ok := findMsg[msg.RemoveFromPlaylistMsg](send(t, p, keyMsg("d")))
+	if !ok {
+		t.Fatal("d did not emit RemoveFromPlaylistMsg")
+	}
+	if rm.Playlist.ID != "pl1" || len(rm.Tracks) != 1 || rm.Tracks[0].ID != sel.ID {
+		t.Fatalf("unexpected message %+v", rm)
+	}
+
+	// another playlist's removal is ignored
+	send(t, p, msg.PlaylistTracksRemovedMsg{PlaylistID: "other", IDs: []string{sel.ID}})
+	if pp.list.Total() != before {
+		t.Fatal("removal for another playlist changed this one")
+	}
+	send(t, p, msg.PlaylistTracksRemovedMsg{PlaylistID: "pl1", SnapshotID: "snap-9", IDs: []string{sel.ID}})
+	if pp.list.Total() != before-1 {
+		t.Fatalf("total = %d, want %d", pp.list.Total(), before-1)
+	}
+	for _, tr := range pp.list.Tracks() {
+		if tr.ID == sel.ID {
+			t.Fatal("removed track still listed")
+		}
+	}
+	if pp.pl.SnapshotID != "snap-9" {
+		t.Fatalf("snapshot not updated: %q", pp.pl.SnapshotID)
+	}
+
+	// header focus: d does nothing
+	send(t, p, keyMsg("g"))
+	send(t, p, keyMsg("up"))
+	if _, ok := findMsg[msg.RemoveFromPlaylistMsg](send(t, p, keyMsg("d"))); ok {
+		t.Fatal("d on the header should not remove")
+	}
+}

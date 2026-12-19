@@ -418,3 +418,42 @@ func TestPublicConstructors(t *testing.T) {
 	}
 	c.wg.Wait() // Events closed
 }
+
+func TestRemoveFromPlaylist(t *testing.T) {
+	ctx := context.Background()
+	lib := NewLibrary()
+	pl, err := lib.CreatePlaylist(ctx, "Scratch", "", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tracks, err := lib.SavedTracks(ctx, 0, 3)
+	if err != nil || len(tracks.Items) < 3 {
+		t.Fatalf("saved tracks: %v", err)
+	}
+	var uris []string
+	for _, tr := range tracks.Items {
+		uris = append(uris, tr.URI)
+	}
+	if err := lib.AddToPlaylist(ctx, pl.ID, append(uris, uris[0])...); err != nil {
+		t.Fatal(err)
+	}
+	snap, err := lib.RemoveFromPlaylist(ctx, pl.ID, "", uris[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if snap == "" || snap == pl.SnapshotID {
+		t.Fatalf("snapshot not advanced: %q", snap)
+	}
+	got, err := lib.PlaylistTracks(ctx, pl.ID, 0, 50)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got.Items) != 2 {
+		t.Fatalf("want 2 tracks left (both copies of the first removed), got %d", len(got.Items))
+	}
+	for _, tr := range got.Items {
+		if tr.URI == uris[0] {
+			t.Fatal("removed track still present")
+		}
+	}
+}

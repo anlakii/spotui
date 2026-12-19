@@ -229,6 +229,9 @@ func (f *fakeLib) FollowArtist(context.Context, string) error     { return nil }
 func (f *fakeLib) UnfollowArtist(context.Context, string) error   { return nil }
 func (f *fakeLib) FollowPlaylist(context.Context, string) error   { return nil }
 func (f *fakeLib) UnfollowPlaylist(context.Context, string) error { return nil }
+func (f *fakeLib) RemoveFromPlaylist(context.Context, string, string, ...string) (string, error) {
+	return "snap-2", nil
+}
 func (f *fakeLib) AddToPlaylist(context.Context, string, ...string) error {
 	return nil
 }

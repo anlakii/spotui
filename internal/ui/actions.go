@@ -490,6 +490,10 @@ func (m *model) handleAppMsg(tm tea.Msg) (tea.Cmd, bool) {
 		return m.broadcastAll(tm), true
 	case msg.AddToPlaylistMsg:
 		return m.openPicker(t.Tracks), true
+	case msg.RemoveFromPlaylistMsg:
+		return m.removeFromPlaylist(t), true
+	case tracksRemovedMsg:
+		return m.onTracksRemoved(t), true
 	case msg.SaveAlbumMsg:
 		return m.saveAlbum(t), true
 	case msg.FollowArtistMsg:

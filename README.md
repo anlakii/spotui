@@ -45,7 +45,7 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
 - **Search** across tracks, albums, artists and playlists.
 - **Context playback** — play a track inside its album or playlist, so the
   rest follows (with shuffle and repeat), via the Web API on your Soloist device.
-- **Queue view**, like/unlike, add to playlist, create playlists, copy links.
+- **Queue view**, like/unlike, add to and remove from playlists, create playlists, copy links.
 - **Album art** right in the terminal, 12 colour themes, Unicode / Nerd Font /
   ASCII icon sets, mouse support.
 - **Command palette** and a full **help overlay** (`?`).
@@ -226,7 +226,7 @@ Press `?` in the app for the full list.
 | `pgup` / `pgdn` | page up / down |
 | `ctrl+u` / `ctrl+d` | half page up / down |
 | `g`/`home`, `G`/`end` | top / bottom |
-| `←`/`h`, `→` | left / right |
+| `←`/`h`, `→`/`l` | left / right |
 | `enter` | play / open |
 | `esc` / `backspace` | back |
 | `f` | filter the list |
@@ -234,6 +234,7 @@ Press `?` in the app for the full list.
 | `a` | add to queue |
 | `L` | like / unlike |
 | `P` | add to playlist |
+| `d` / `del` | remove from playlist (your own or collaborative playlists; asks first) |
 | `o` | go to album |
 | `i` | go to artist |
 | `x` | play all (whole album / playlist / artist) |

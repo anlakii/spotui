@@ -668,6 +668,36 @@ func (c *Client) AddToPlaylist(ctx context.Context, playlistID string, uris ...s
 	return nil
 }
 
+// RemoveFromPlaylist removes the given track/episode URIs from a playlist
+// (DELETE /playlists/{id}/items, body {"items":[{"uri":...}], "snapshot_id"}).
+// Every occurrence of a URI is removed. snapshotID may be "". It returns
+// the playlist's new snapshot ID.
+func (c *Client) RemoveFromPlaylist(ctx context.Context, playlistID, snapshotID string, uris ...string) (string, error) {
+	type item struct {
+		URI string `json:"uri"`
+	}
+	snap := snapshotID
+	for _, batch := range chunks(uris, maxRemoveFromPlaylist) {
+		body := struct {
+			Items      []item `json:"items"`
+			SnapshotID string `json:"snapshot_id,omitempty"`
+		}{SnapshotID: snap}
+		for _, u := range batch {
+			body.Items = append(body.Items, item{u})
+		}
+		var resp struct {
+			SnapshotID string `json:"snapshot_id"`
+		}
+		if err := c.do(ctx, http.MethodDelete, fmt.Sprintf(pathPlaylistItems, esc(playlistID)), nil, body, &resp); err != nil {
+			return snap, err
+		}
+		if resp.SnapshotID != "" {
+			snap = resp.SnapshotID
+		}
+	}
+	return snap, nil
+}
+
 // CreatePlaylist creates a playlist owned by the current user.
 func (c *Client) CreatePlaylist(ctx context.Context, name, description string, public bool) (Playlist, error) {
 	body := struct {

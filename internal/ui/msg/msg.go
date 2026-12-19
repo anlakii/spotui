@@ -73,6 +73,22 @@ type ToggleLikeMsg struct{ Track spotify.Track }
 // AddToPlaylistMsg opens the playlist picker for Tracks.
 type AddToPlaylistMsg struct{ Tracks []spotify.Track }
 
+// RemoveFromPlaylistMsg asks to remove Tracks from Playlist. The app shell
+// checks the user may edit it, asks for confirmation, calls the API and
+// then broadcasts PlaylistTracksRemovedMsg.
+type RemoveFromPlaylistMsg struct {
+	Playlist spotify.Playlist
+	Tracks   []spotify.Track
+}
+
+// PlaylistTracksRemovedMsg is broadcast after tracks were removed from a
+// playlist, so pages showing it can drop the rows.
+type PlaylistTracksRemovedMsg struct {
+	PlaylistID string
+	SnapshotID string
+	IDs        []string
+}
+
 // SaveAlbumMsg saves (Save=true) or removes an album.
 type SaveAlbumMsg struct {
 	Album spotify.Album

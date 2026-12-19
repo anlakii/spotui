@@ -189,6 +189,10 @@ func (f *fakeLibrary) UnfollowPlaylist(_ context.Context, id string) error {
 	f.rec("UnfollowPlaylist(%s)", id)
 	return nil
 }
+func (f *fakeLibrary) RemoveFromPlaylist(_ context.Context, id, snap string, uris ...string) (string, error) {
+	f.rec("RemoveFromPlaylist(%s,%s,%s)", id, snap, strings.Join(uris, ","))
+	return "snap-2", nil
+}
 func (f *fakeLibrary) AddToPlaylist(_ context.Context, id string, uris ...string) error {
 	f.rec("AddToPlaylist(%s,%s)", id, strings.Join(uris, ","))
 	return nil

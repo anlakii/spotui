@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"image"
 	"image/color"
 	"image/png"
@@ -795,5 +796,53 @@ func TestHelpers(t *testing.T) {
 	}
 	if got := chunks([]string{"a", "b", "c"}, 2); len(got) != 2 || len(got[1]) != 1 {
 		t.Fatal(got)
+	}
+}
+
+func TestRemoveFromPlaylistBody(t *testing.T) {
+	type req struct {
+		Items []struct {
+			URI string `json:"uri"`
+		} `json:"items"`
+		SnapshotID string `json:"snapshot_id"`
+	}
+	var mu sync.Mutex
+	var reqs []req
+	e := newEnv(t, func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodDelete || !strings.HasSuffix(r.URL.Path, "/playlists/pl1/items") {
+			t.Errorf("%s %s", r.Method, r.URL.Path)
+		}
+		var b req
+		if err := json.NewDecoder(r.Body).Decode(&b); err != nil {
+			t.Errorf("decode: %v", err)
+		}
+		mu.Lock()
+		reqs = append(reqs, b)
+		n := len(reqs)
+		mu.Unlock()
+		w.Header().Set("Content-Type", "application/json")
+		fmt.Fprintf(w, `{"snapshot_id":"snap-%d"}`, n+1)
+	})
+	uris := make([]string, 150)
+	for i := range uris {
+		uris[i] = fmt.Sprintf("spotify:track:t%d", i)
+	}
+	snap, err := e.c.RemoveFromPlaylist(context.Background(), "pl1", "snap-1", uris...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if snap != "snap-3" {
+		t.Errorf("snapshot = %q, want snap-3", snap)
+	}
+	mu.Lock()
+	defer mu.Unlock()
+	if len(reqs) != 2 || len(reqs[0].Items) != 100 || len(reqs[1].Items) != 50 {
+		t.Fatalf("batches: %d requests", len(reqs))
+	}
+	if reqs[0].SnapshotID != "snap-1" || reqs[1].SnapshotID != "snap-2" {
+		t.Errorf("snapshots sent: %q, %q", reqs[0].SnapshotID, reqs[1].SnapshotID)
+	}
+	if reqs[0].Items[0].URI != "spotify:track:t0" || reqs[1].Items[49].URI != "spotify:track:t149" {
+		t.Errorf("uris out of order")
 	}
 }
