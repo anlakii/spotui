@@ -10,8 +10,12 @@ import (
 )
 
 func TestNamesAndGet(t *testing.T) {
-	want := []string{"spotify", "catppuccin-mocha", "catppuccin-latte", "tokyo-night", "gruvbox",
-		"nord", "rose-pine", "dracula", "everforest", "kanagawa", "solarized-dark", "mono"}
+	want := []string{"spotify",
+		"catppuccin-mocha", "catppuccin-macchiato", "catppuccin-frappe", "catppuccin-latte",
+		"tokyo-night", "tokyo-night-storm", "tokyo-night-day", "gruvbox", "gruvbox-light",
+		"nord", "rose-pine", "rose-pine-moon", "rose-pine-dawn", "dracula", "everforest",
+		"kanagawa", "solarized-dark", "solarized-light", "one-dark", "github-dark",
+		"github-light", "monokai", "ayu-dark", "nightfox", "synthwave-84", "mono"}
 	got := Names()
 	if strings.Join(got, ",") != strings.Join(want, ",") {
 		t.Fatalf("Names() = %v", got)
@@ -35,8 +39,22 @@ func TestNamesAndGet(t *testing.T) {
 	if Get("nope").Name != Default {
 		t.Errorf("unknown theme should fall back to default")
 	}
-	if Get("Catppuccin Mocha").Name != "catppuccin-mocha" {
-		t.Errorf("normalisation failed")
+	for in, want := range map[string]string{
+		"Catppuccin Mocha": "catppuccin-mocha", "frappe": "catppuccin-frappe",
+		"Rose_Pine_Dawn": "rose-pine-dawn", "onedark": "one-dark", "github": "github-dark",
+		"synthwave": "synthwave-84", "storm": "tokyo-night-storm",
+	} {
+		if got := Get(in).Name; got != want {
+			t.Errorf("Get(%q) = %q, want %q", in, got, want)
+		}
+	}
+	// Names must be unique.
+	seen := map[string]bool{}
+	for _, n := range got {
+		if seen[n] {
+			t.Errorf("duplicate theme %q", n)
+		}
+		seen[n] = true
 	}
 	if Next("mono") != "spotify" || Next("spotify") != "catppuccin-mocha" {
 		t.Errorf("Next cycles wrong")

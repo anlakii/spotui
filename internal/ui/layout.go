@@ -7,6 +7,7 @@ import (
 
 	"github.com/anlakii/spotui/internal/soloist"
 	"github.com/anlakii/spotui/internal/ui/msg"
+	"github.com/anlakii/spotui/internal/ui/theme"
 )
 
 // Minimum usable terminal size.
@@ -169,7 +170,7 @@ func (m *model) View() string {
 	}
 	l := m.layout
 	if l.tooSmall || (l.main.w == 0 && l.footer.w == 0) {
-		return m.viewTooSmall(W, H)
+		return m.paint(m.viewTooSmall(W, H))
 	}
 
 	var rows []string
@@ -217,7 +218,16 @@ func (m *model) View() string {
 			out = fit(out, W, H)
 		}
 	}
-	return out
+	return m.paint(out)
+}
+
+// paint fills the palette's background behind the whole frame for light
+// themes, so they stay readable on a dark terminal (and vice versa).
+func (m *model) paint(frame string) string {
+	if p := m.c.Styles.Palette; p.Light {
+		return theme.FillBackground(frame, p.Base)
+	}
+	return frame
 }
 
 func (m *model) viewTooSmall(W, H int) string {

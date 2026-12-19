@@ -5,7 +5,9 @@ import (
 	"testing"
 
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/x/ansi"
+	"github.com/muesli/termenv"
 
 	"github.com/anlakii/spotui/internal/soloist"
 	"github.com/anlakii/spotui/internal/spotify"
@@ -578,4 +580,24 @@ func TestProfileKey(t *testing.T) {
 		t.Fatalf("@ should open your profile, got %+v", r)
 	}
 	assertSize(t, m.View(), 100, 30, "profile")
+}
+
+func TestLightThemePaintsBackground(t *testing.T) {
+	prev := lipgloss.ColorProfile()
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	defer lipgloss.SetColorProfile(prev)
+
+	m, _ := newTestModel(t, 100, 30, nil)
+	m.setTheme("github-light") // Base #FFFFFF
+	out := m.View()
+	lines := strings.Split(out, "\n")
+	for i, ln := range lines {
+		if !strings.HasPrefix(ln, "\x1b[48;2;255;255;255m") {
+			t.Fatalf("line %d of a light theme does not start with its background: %q", i, ln[:min(40, len(ln))])
+		}
+	}
+	m.setTheme("github-dark")
+	if strings.Contains(m.View(), "48;2;13;17;23m") {
+		t.Fatalf("dark themes must keep the terminal's own background")
+	}
 }

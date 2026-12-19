@@ -151,6 +151,22 @@ var palettes = []Palette{
 		Gradient: grad("#CBA6F7", "#F5C2E7", "#FAB387"),
 	},
 	{
+		Name: "catppuccin-macchiato", Base: c("#24273A"), Surface: c("#1E2030"), Overlay: c("#363A4F"),
+		Text: c("#CAD3F5"), Subtext: c("#A5ADCB"), Muted: c("#8087A2"),
+		Accent: c("#C6A0F6"), Accent2: c("#8AADF4"),
+		Success: c("#A6DA95"), Warning: c("#EED49F"), Error: c("#ED8796"),
+		Border: c("#494D64"), Selected: c("#363A4F"),
+		Gradient: grad("#C6A0F6", "#F5BDE6", "#F5A97F"),
+	},
+	{
+		Name: "catppuccin-frappe", Base: c("#303446"), Surface: c("#292C3C"), Overlay: c("#414559"),
+		Text: c("#D4DCF8"), Subtext: c("#B5BDDC"), Muted: c("#8F97B3"),
+		Accent: c("#CA9EE6"), Accent2: c("#8CAAEE"),
+		Success: c("#A6D189"), Warning: c("#E5C890"), Error: c("#E78284"),
+		Border: c("#51576D"), Selected: c("#414559"),
+		Gradient: grad("#CA9EE6", "#F4B8E4", "#EF9F76"),
+	},
+	{
 		Name: "catppuccin-latte", Base: c("#EFF1F5"), Surface: c("#E6E9EF"), Overlay: c("#DCE0E8"),
 		Text: c("#4C4F69"), Subtext: c("#5C5F77"), Muted: c("#8C8FA1"),
 		Accent: c("#8839EF"), Accent2: c("#1E66F5"),
@@ -168,12 +184,38 @@ var palettes = []Palette{
 		Gradient: grad("#7DCFFF", "#7AA2F7", "#BB9AF7"),
 	},
 	{
+		Name: "tokyo-night-storm", Base: c("#24283B"), Surface: c("#1F2335"), Overlay: c("#292E42"),
+		Text: c("#C0CAF5"), Subtext: c("#A9B1D6"), Muted: c("#7A82AB"),
+		Accent: c("#7AA2F7"), Accent2: c("#BB9AF7"),
+		Success: c("#9ECE6A"), Warning: c("#E0AF68"), Error: c("#F7768E"),
+		Border: c("#3B4261"), Selected: c("#2E3C64"),
+		Gradient: grad("#7DCFFF", "#7AA2F7", "#BB9AF7"),
+	},
+	{
+		Name: "tokyo-night-day", Base: c("#E1E2E7"), Surface: c("#D0D5E3"), Overlay: c("#C4C8DA"),
+		Text: c("#273159"), Subtext: c("#3D4A80"), Muted: c("#6E76A1"),
+		Accent: c("#2E5FD0"), Accent2: c("#7847BD"),
+		Success: c("#4B6630"), Warning: c("#8C6C3E"), Error: c("#C4214F"),
+		Border: c("#A8AECB"), Selected: c("#C4CDEA"),
+		Gradient: grad("#007197", "#2E5FD0", "#7847BD"),
+		Light:    true,
+	},
+	{
 		Name: "gruvbox", Base: c("#282828"), Surface: c("#1D2021"), Overlay: c("#3C3836"),
 		Text: c("#EBDBB2"), Subtext: c("#BDAE93"), Muted: c("#928374"),
 		Accent: c("#FE8019"), Accent2: c("#FABD2F"),
 		Success: c("#B8BB26"), Warning: c("#FABD2F"), Error: c("#FB4934"),
 		Border: c("#504945"), Selected: c("#3C3836"),
 		Gradient: grad("#FB4934", "#FE8019", "#FABD2F"),
+	},
+	{
+		Name: "gruvbox-light", Base: c("#FBF1C7"), Surface: c("#F2E5BC"), Overlay: c("#EBDBB2"),
+		Text: c("#3C3836"), Subtext: c("#504945"), Muted: c("#7C6F64"),
+		Accent: c("#AF3A03"), Accent2: c("#076678"),
+		Success: c("#79740E"), Warning: c("#B57614"), Error: c("#9D0006"),
+		Border: c("#D5C4A1"), Selected: c("#EBDBB2"),
+		Gradient: grad("#9D0006", "#AF3A03", "#B57614"),
+		Light:    true,
 	},
 	{
 		Name: "nord", Base: c("#2E3440"), Surface: c("#272C36"), Overlay: c("#3B4252"),
@@ -190,6 +232,23 @@ var palettes = []Palette{
 		Success: c("#9CCFD8"), Warning: c("#F6C177"), Error: c("#EB6F92"),
 		Border: c("#403D52"), Selected: c("#2A283E"),
 		Gradient: grad("#C4A7E7", "#EBBCBA", "#F6C177"),
+	},
+	{
+		Name: "rose-pine-moon", Base: c("#232136"), Surface: c("#2A273F"), Overlay: c("#393552"),
+		Text: c("#E0DEF4"), Subtext: c("#A8A4C4"), Muted: c("#817C9C"),
+		Accent: c("#EA9A97"), Accent2: c("#C4A7E7"),
+		Success: c("#9CCFD8"), Warning: c("#F6C177"), Error: c("#EB6F92"),
+		Border: c("#44415A"), Selected: c("#393552"),
+		Gradient: grad("#C4A7E7", "#EA9A97", "#F6C177"),
+	},
+	{
+		Name: "rose-pine-dawn", Base: c("#FAF4ED"), Surface: c("#FFFAF3"), Overlay: c("#F2E9E1"),
+		Text: c("#464261"), Subtext: c("#625E7D"), Muted: c("#8F8A9E"),
+		Accent: c("#286983"), Accent2: c("#7D6797"),
+		Success: c("#3E7D88"), Warning: c("#B3741A"), Error: c("#B4637A"),
+		Border: c("#DFDAD9"), Selected: c("#EAE2DA"),
+		Gradient: grad("#286983", "#907AA9", "#D7827E"),
+		Light:    true,
 	},
 	{
 		Name: "dracula", Base: c("#282A36"), Surface: c("#21222C"), Overlay: c("#343746"),
@@ -222,6 +281,72 @@ var palettes = []Palette{
 		Success: c("#859900"), Warning: c("#CB4B16"), Error: c("#DC322F"),
 		Border: c("#2C4F58"), Selected: c("#073642"),
 		Gradient: grad("#268BD2", "#2AA198", "#859900"),
+	},
+	{
+		Name: "solarized-light", Base: c("#FDF6E3"), Surface: c("#EEE8D5"), Overlay: c("#EEE8D5"),
+		Text: c("#073642"), Subtext: c("#4F6369"), Muted: c("#7F8E8F"),
+		Accent: c("#1F72AD"), Accent2: c("#6C71C4"),
+		Success: c("#677600"), Warning: c("#B5420F"), Error: c("#C82B28"),
+		Border: c("#D9D2BF"), Selected: c("#EEE8D5"),
+		Gradient: grad("#268BD2", "#2AA198", "#859900"),
+		Light:    true,
+	},
+	{
+		Name: "one-dark", Base: c("#282C34"), Surface: c("#21252B"), Overlay: c("#2C313A"),
+		Text: c("#DCDFE4"), Subtext: c("#ABB2BF"), Muted: c("#7F848E"),
+		Accent: c("#61AFEF"), Accent2: c("#C678DD"),
+		Success: c("#98C379"), Warning: c("#E5C07B"), Error: c("#E06C75"),
+		Border: c("#3E4452"), Selected: c("#3A3F4B"),
+		Gradient: grad("#56B6C2", "#61AFEF", "#C678DD"),
+	},
+	{
+		Name: "github-dark", Base: c("#0D1117"), Surface: c("#010409"), Overlay: c("#161B22"),
+		Text: c("#E6EDF3"), Subtext: c("#9198A1"), Muted: c("#6E7681"),
+		Accent: c("#58A6FF"), Accent2: c("#BC8CFF"),
+		Success: c("#3FB950"), Warning: c("#D29922"), Error: c("#F85149"),
+		Border: c("#30363D"), Selected: c("#1C2532"),
+		Gradient: grad("#3FB950", "#58A6FF", "#BC8CFF"),
+	},
+	{
+		Name: "github-light", Base: c("#FFFFFF"), Surface: c("#F6F8FA"), Overlay: c("#EAEEF2"),
+		Text: c("#1F2328"), Subtext: c("#59636E"), Muted: c("#818B98"),
+		Accent: c("#0969DA"), Accent2: c("#8250DF"),
+		Success: c("#1A7F37"), Warning: c("#9A6700"), Error: c("#CF222E"),
+		Border: c("#D1D9E0"), Selected: c("#DDF4FF"),
+		Gradient: grad("#1A7F37", "#0969DA", "#8250DF"),
+		Light:    true,
+	},
+	{
+		Name: "monokai", Base: c("#272822"), Surface: c("#1E1F1C"), Overlay: c("#3E3D32"),
+		Text: c("#F8F8F2"), Subtext: c("#CFCFC2"), Muted: c("#8A8672"),
+		Accent: c("#A6E22E"), Accent2: c("#66D9EF"),
+		Success: c("#A6E22E"), Warning: c("#FD971F"), Error: c("#F92672"),
+		Border: c("#49483E"), Selected: c("#3E3D32"),
+		Gradient: grad("#66D9EF", "#A6E22E", "#E6DB74", "#FD971F", "#F92672"),
+	},
+	{
+		Name: "ayu-dark", Base: c("#0B0E14"), Surface: c("#0D1017"), Overlay: c("#131721"),
+		Text: c("#BFBDB6"), Subtext: c("#9DA2A6"), Muted: c("#6C7380"),
+		Accent: c("#E6B450"), Accent2: c("#59C2FF"),
+		Success: c("#AAD94C"), Warning: c("#FF8F40"), Error: c("#F07178"),
+		Border: c("#1E232B"), Selected: c("#1C2A3A"),
+		Gradient: grad("#59C2FF", "#E6B450", "#FF8F40"),
+	},
+	{
+		Name: "nightfox", Base: c("#192330"), Surface: c("#131A24"), Overlay: c("#212E3F"),
+		Text: c("#CDCECF"), Subtext: c("#AEAFB0"), Muted: c("#738091"),
+		Accent: c("#719CD6"), Accent2: c("#63CDCF"),
+		Success: c("#81B29A"), Warning: c("#DBC074"), Error: c("#D16983"),
+		Border: c("#39506D"), Selected: c("#2B3B51"),
+		Gradient: grad("#63CDCF", "#719CD6", "#9D79D6"),
+	},
+	{
+		Name: "synthwave-84", Base: c("#262335"), Surface: c("#241B2F"), Overlay: c("#34294F"),
+		Text: c("#FFFFFF"), Subtext: c("#C9C6DE"), Muted: c("#848BBD"),
+		Accent: c("#FF7EDB"), Accent2: c("#36F9F6"),
+		Success: c("#72F1B8"), Warning: c("#FEDE5D"), Error: c("#FE4450"),
+		Border: c("#495495"), Selected: c("#463465"),
+		Gradient: grad("#FF7EDB", "#F97E72", "#FEDE5D"),
 	},
 	{
 		// mono uses the 16 basic ANSI colours only, for limited terminals.
@@ -287,6 +412,26 @@ func normalize(name string) string {
 		return "rose-pine"
 	case "solarized":
 		return "solarized-dark"
+	case "macchiato":
+		return "catppuccin-macchiato"
+	case "frappe", "frappé", "catppuccin-frappé":
+		return "catppuccin-frappe"
+	case "storm":
+		return "tokyo-night-storm"
+	case "tokyonight-day", "tokyo-day":
+		return "tokyo-night-day"
+	case "rosepine-moon", "moon":
+		return "rose-pine-moon"
+	case "rosepine-dawn", "dawn":
+		return "rose-pine-dawn"
+	case "onedark", "one":
+		return "one-dark"
+	case "github":
+		return "github-dark"
+	case "ayu":
+		return "ayu-dark"
+	case "synthwave", "synthwave84":
+		return "synthwave-84"
 	case "monochrome", "grey", "gray":
 		return "mono"
 	}

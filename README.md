@@ -31,7 +31,7 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
 - **Context playback** — play a track inside its album or playlist, so the
   rest follows (with shuffle and repeat), via the Web API on your Soloist device.
 - **Queue view**, like/unlike, add to and remove from playlists, create playlists, copy links.
-- **Album art** right in the terminal, 12 colour themes, Unicode / Nerd Font /
+- **Album art** right in the terminal, 27 colour themes, Unicode / Nerd Font /
   ASCII icon sets, mouse support.
 - **Song radio** (`w`): songs like the selected one. spotui uses Spotify's
   recommendations where your app can use them, and otherwise mixes the song's
@@ -287,9 +287,22 @@ The Web API token is stored next to it in `token.json` (mode 0600).
 | `ui.volume_step` | `5` | volume step |
 | `ui.start_page` | `home` | `liked`, `playlists`, `search`, … |
 
-Themes: `spotify`, `catppuccin-mocha`, `catppuccin-latte`, `tokyo-night`,
-`gruvbox`, `nord`, `rose-pine`, `dracula`, `everforest`, `kanagawa`,
-`solarized-dark`, `mono`.
+Themes (press `T` to cycle, or pick one in the `:` palette):
+
+| Family | Dark | Light |
+|---|---|---|
+| Spotify | `spotify` (default) | |
+| Catppuccin | `catppuccin-mocha`, `catppuccin-macchiato`, `catppuccin-frappe` | `catppuccin-latte` |
+| Tokyo Night | `tokyo-night`, `tokyo-night-storm` | `tokyo-night-day` |
+| Gruvbox | `gruvbox` | `gruvbox-light` |
+| Rosé Pine | `rose-pine`, `rose-pine-moon` | `rose-pine-dawn` |
+| Solarized | `solarized-dark` | `solarized-light` |
+| GitHub | `github-dark` | `github-light` |
+| Others | `nord`, `dracula`, `everforest`, `kanagawa`, `one-dark`, `monokai`, `ayu-dark`, `nightfox`, `synthwave-84` | |
+| Limited terminals | `mono` (16 ANSI colours) | |
+
+Light themes paint their own background, so they stay readable in a dark
+terminal.
 
 ## Troubleshooting
 

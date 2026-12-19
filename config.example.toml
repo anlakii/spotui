@@ -68,8 +68,11 @@ redirect_port = 8898
 
 [ui]
 # Colour theme. Press T in the app to cycle; the choice is saved here.
-# spotify, catppuccin-mocha, catppuccin-latte, tokyo-night, gruvbox, nord,
-# rose-pine, dracula, everforest, kanagawa, solarized-dark, mono
+# spotify, catppuccin-mocha, catppuccin-macchiato, catppuccin-frappe,
+# catppuccin-latte, tokyo-night, tokyo-night-storm, tokyo-night-day, gruvbox,
+# gruvbox-light, nord, rose-pine, rose-pine-moon, rose-pine-dawn, dracula,
+# everforest, kanagawa, solarized-dark, solarized-light, one-dark, github-dark,
+# github-light, monokai, ayu-dark, nightfox, synthwave-84, mono
 theme = "spotify"
 
 # Glyph set: "unicode" (works everywhere), "nerd" (needs a Nerd Font) or
