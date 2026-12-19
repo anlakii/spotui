@@ -61,7 +61,7 @@ func Default() KeyMap {
 		Top:      b("g/home", "top", "g", "home"),
 		Bottom:   b("G/end", "bottom", "G", "end"),
 		Left:     b("←/h", "left", "left", "h"),
-		Right:    b("→/l", "right", "right"),
+		Right:    b("→", "right", "right"),
 		Enter:    b("enter", "play / open", "enter"),
 		Back:     b("esc/⌫", "back", "esc", "backspace"),
 		Filter:   b("f", "filter list", "f"),
@@ -74,7 +74,7 @@ func Default() KeyMap {
 		AddToPlaylist: b("P", "add to playlist", "P"),
 		GoAlbum:       b("o", "go to album", "o"),
 		GoArtist:      b("i", "go to artist", "i"),
-		PlayContext:   b("ctrl+enter/x", "play all", "x"),
+		PlayContext:   b("x", "play all", "x"),
 		Refresh:       b("R", "refresh", "R"),
 		CopyLink:      b("y", "copy link", "y"),
 

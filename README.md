@@ -22,7 +22,7 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
 │ ☺  Artists              ││  5  Salt Lanterns             Mira Solenne          Weather  2:58 │
 │ ◷  Recently played      ││  6  Painting the Station      Glasshouse Meridian   Atlas    4:44 │
 │ ★  Top                  ││  …                                                                │
-│ ☰  Queue                ││                                                                   │
+│ ≣  Queue                ││                                                                   │
 ╰─────────────────────────╯╰───────────────────────────────────────────────────────────────────╯
 ╭──────────────────────────────────────────────────────────────────────────────────────────────╮
 │ ▓▓▓▓  Chasing Satellites                                         ⤮ on  ↻ context  🔊 64%     │

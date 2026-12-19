@@ -280,6 +280,17 @@ func (m *model) update(tm tea.Msg) tea.Cmd {
 		return cmd
 
 	case tea.KeyMsg:
+		// Bubble Tea merges runes that arrive in one read (fast key repeat,
+		// tmux send-keys, scripted input) into a single KeyMsg such as "jj",
+		// which matches no binding. Unless text is being typed, replay them
+		// as individual keys.
+		if t.Type == tea.KeyRunes && !t.Paste && len(t.Runes) > 1 && m.overlay == nil && !m.capturing() {
+			var cmds []tea.Cmd
+			for _, r := range t.Runes {
+				cmds = append(cmds, m.handleKey(tea.KeyMsg{Type: tea.KeyRunes, Runes: []rune{r}, Alt: t.Alt}))
+			}
+			return tea.Batch(cmds...)
+		}
 		return m.handleKey(t)
 
 	case tea.MouseMsg:

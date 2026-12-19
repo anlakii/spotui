@@ -46,7 +46,7 @@ func Unicode() Set {
 		VolumeMute: "◌", VolumeLow: "◔", VolumeMid: "◑", VolumeHigh: "●",
 		Heart: "♥", HeartEmpty: "♡",
 		Music: "♪", Album: "◉", Artist: "☺", Playlist: "≡",
-		Home: "⌂", Search: "⌕", Queue: "☰", Recent: "◷", Top: "★",
+		Home: "⌂", Search: "⌕", Queue: "≣", Recent: "◷", Top: "★",
 		Device: "◈", Library: "▤", Liked: "♥",
 		Explicit: "E", Check: "✓", Warning: "▲", Error: "✗",
 		Info: "i", Spinner: "◐", Dot: "•", Arrow: "›",

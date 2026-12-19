@@ -226,8 +226,8 @@ func (d *devicePage) View() string {
 	}, inner)
 
 	cardH := 6 + s.Panel.GetVerticalFrameSize()
-	c1 := titledBox(s.Panel, s.Accent.Bold(true).Render("Spotify Connect"), connect, cardW, cardH)
-	c2 := titledBox(s.Panel, s.Accent.Bold(true).Render("Soloist"), daemon, cardW, cardH)
+	c1 := titledBox(s.Panel.PaddingLeft(1).PaddingRight(1), s.Accent.Bold(true).Render("Spotify Connect"), connect, cardW, cardH)
+	c2 := titledBox(s.Panel.PaddingLeft(1).PaddingRight(1), s.Accent.Bold(true).Render("Soloist"), daemon, cardW, cardH)
 	var top []string
 	if twoCol {
 		l1, l2 := strings.Split(c1, "\n"), strings.Split(c2, "\n")
@@ -270,6 +270,7 @@ func (d *devicePage) viewLog(w, h int) string {
 	if d.focused {
 		st = s.PanelFocused
 	}
+	st = st.PaddingLeft(1).PaddingRight(1)
 	iw := max(1, w-st.GetHorizontalFrameSize())
 	ih := max(1, h-st.GetVerticalFrameSize())
 	lines, ver := d.logs.snapshot()

@@ -93,3 +93,26 @@ func TestByName(t *testing.T) {
 		t.Fatal("Frame")
 	}
 }
+
+// Unicode 16 made these ranges East Asian Wide; go-runewidth still reports
+// width 1, so terminals and our layout maths would disagree and lines wrap.
+func TestNoUnicode16WideGlyphs(t *testing.T) {
+	wide := [][2]rune{{0x2630, 0x2637}, {0x268A, 0x268F}, {0x4DC0, 0x4DFF}}
+	for _, name := range Names() {
+		set := ByName(name)
+		v := reflect.ValueOf(set)
+		for i := 0; i < v.NumField(); i++ {
+			s, ok := v.Field(i).Interface().(string)
+			if !ok {
+				continue
+			}
+			for _, r := range s {
+				for _, w := range wide {
+					if r >= w[0] && r <= w[1] {
+						t.Errorf("%s.%s uses %U, which is wide since Unicode 16", name, v.Type().Field(i).Name, r)
+					}
+				}
+			}
+		}
+	}
+}

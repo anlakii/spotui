@@ -467,3 +467,17 @@ func TestRoutedMessages(t *testing.T) {
 		t.Fatalf("private message should be routed to its page, got %d", len(tp.got))
 	}
 }
+
+func TestMergedRunesAreSplit(t *testing.T) {
+	m, p := newTestModel(t, 120, 40, nil)
+	send(t, m, keyRunes("nn"))
+	n := 0
+	for _, c := range p.Calls() {
+		if c == "Next" {
+			n++
+		}
+	}
+	if n != 2 {
+		t.Fatalf("want 2 Next calls from merged \"nn\", got %d (%v)", n, p.Calls())
+	}
+}

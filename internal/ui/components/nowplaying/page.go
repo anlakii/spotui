@@ -57,7 +57,7 @@ func (p *Page) Init() tea.Cmd {
 		cmds = append(cmds, func() tea.Msg {
 			ctx, cancel := p.c.Ctx()
 			defer cancel()
-			_ = pl.RefreshQueue(ctx, 20)
+			_ = pl.RefreshQueue(ctx, 50)
 			return nil
 		})
 	}
