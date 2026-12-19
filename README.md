@@ -47,6 +47,16 @@ Playback by [Spotify Soloist](https://developer.spotify.com/documentation/solois
   cover art — no account needed.
 - Single static binary for **Linux, macOS and Windows**.
 
+### Command palette
+
+Press `:` (or `ctrl+p`) and type: pages, playlists, themes and commands for
+the selected or playing song are all a few keystrokes away. Here it switches
+to `rose-pine-moon`, then `gruvbox-light`, then starts a song radio:
+
+<p align="center">
+  <img src="docs/palette.gif" alt="Opening the command palette, switching themes and starting a song radio" width="900">
+</p>
+
 ## Requirements
 
 | What | Why |
